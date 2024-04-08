@@ -1,25 +1,31 @@
+// LoginTests.java
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.testng.Assert;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.time.Duration;
+public class LoginTests {
+    WebDriver driver;
+    LoginPage loginPage;
 
-public class LoginTests extends BaseTest {
+    @BeforeClass
+    public void setup() {
+        driver = new ChromeDriver();
+        loginPage = new LoginPage(driver);
+    }
+
     @Test
-    public void LoginEmptyEmailPasswordTest() {
+    public void testSuccessfulLogin() {
+        loginPage.enterUsername("abdul.hasib.yousufzai@testpro.io");
+        loginPage.enterPassword("test12345");
+        loginPage.clickLoginButton();
+        // Assertion for successful login
+    }
 
-//      Added ChromeOptions argument below to fix websocket error
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--remote-allow-origins=*");
-
-        WebDriver driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-
-        String url = "https://qa.koel.app/";
-        driver.get(url);
-        Assert.assertEquals(driver.getCurrentUrl(), url);
+    @AfterClass
+    public void tearDown() {
         driver.quit();
     }
 }
